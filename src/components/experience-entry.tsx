@@ -16,9 +16,9 @@ export function ExperienceEntry({ job }: { job: CVExperienceItem }) {
       )}
 
       {job.highlights.length > 0 && (
-        <ul className="mt-2 space-y-1">
+        <ul className="mt-2 space-y-1 print:mt-0.5 print:space-y-0">
           {job.highlights.map((highlight) => (
-            <li key={highlight} className="flex gap-3 text-[15px] text-muted-foreground">
+            <li key={highlight} className="flex gap-3 text-[15px] text-muted-foreground print:gap-2 print:text-[12.5px] print:leading-snug">
               <span className="font-mono" aria-hidden="true">
                 -
               </span>

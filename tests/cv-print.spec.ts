@@ -63,6 +63,16 @@ for (const theme of ["dark", "light"] as const) {
   });
 }
 
+test("bullets print at the same size as the descriptions", async ({ page }) => {
+  await page.goto("/no/cv");
+  await page.emulateMedia({ media: "print" });
+
+  const job = page.locator('section[aria-labelledby="cv-experience"] article').first();
+  const fontSize = (el: Element) => getComputedStyle(el).fontSize;
+  const description = await job.locator(":scope > p").evaluate(fontSize);
+  expect(await job.locator("li").first().evaluate(fontSize)).toBe(description);
+});
+
 test("the printed CV fits on one A4 page in both languages", async ({ page }) => {
   for (const locale of ["no", "en"]) {
     await page.goto(`/${locale}/cv`);

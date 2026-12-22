@@ -70,7 +70,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
               <span style={{ fontFamily: "IBM Plex Mono", fontWeight: 400, color: "#4ea7fc", marginRight: 28 }}>#</span>
               {hero("name")}
             </div>
-            <div style={{ fontSize: 40, color: "#969fae" }}>{`${hero("tagline")}.`}</div>
+            <div style={{ fontSize: 40, color: "#969fae" }}>{hero("tagline")}</div>
           </div>
           <img src={photo} width={220} height={220} alt="" style={{ borderRadius: 32, border: "2px solid #22262e" }} />
         </div>
