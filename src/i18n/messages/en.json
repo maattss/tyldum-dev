@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Mats Tyldum – CTO at Outlet Group",
-    "description": "Mats Tyldum is CTO at Outlet Group in Bergen, Norway. Technology leader with a developer background. CV, experience and skills.",
+    "description": "Mats Tyldum is CTO at Outlet Group in Bergen, Norway. Technology leader with a developer background. Notes on leadership and AI, experience, projects and CV.",
     "keywords": "Mats Tyldum, CTO, technology leader, developer, Bergen, Outlet Group"
   },
   "hero": {
@@ -138,14 +138,14 @@
           "role": "Team Lead & Developer",
           "company": "Sparebanken Vest",
           "period": "2022–2024",
-          "description": "Team lead and developer in a team responsible for the bank's payment services.",
+          "description": "Led a team responsible for the bank's payment services, and wrote code myself.",
           "highlights": []
         },
         {
           "role": "Developer",
           "company": "Bouvet",
           "period": "2019–2022",
-          "description": "Developer. Consulting engagement at Equinor, 2021–2022. Part-time alongside studies, 2019–2021.",
+          "description": "Consulting engagement at Equinor, 2021–2022. Part-time alongside studies, 2019–2021.",
           "highlights": []
         },
         {
@@ -159,7 +159,7 @@
           "role": "Teaching Assistant",
           "company": "University of Stavanger",
           "period": "2018",
-          "description": "Teaching assistant in object-oriented programming, computer architecture, and algorithms & data structures.",
+          "description": "Object-oriented programming, computer architecture, and algorithms & data structures.",
           "highlights": []
         }
       ]
@@ -191,6 +191,10 @@
       "title": "Skills",
       "categories": [
         {
+          "name": "Leadership",
+          "items": ["Team Leadership", "Technical Roadmapping", "Technical Architecture"]
+        },
+        {
           "name": "Frontend",
           "items": ["React", "TypeScript", "Next.js"]
         },
@@ -201,10 +205,6 @@
         {
           "name": "Cloud & DevOps",
           "items": ["Azure", "Kubernetes", "Docker", "CI/CD"]
-        },
-        {
-          "name": "Leadership",
-          "items": ["Team Leadership", "Technical Roadmapping", "Technical Architecture"]
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Mats Tyldum – CTO i Outlet Group",
-    "description": "Mats Tyldum er CTO i Outlet Group i Bergen. Teknologileder med utviklerbakgrunn. Her finner du CV, erfaring og kompetanse.",
+    "description": "Mats Tyldum er CTO i Outlet Group i Bergen. Teknologileder med utviklerbakgrunn. Her finner du notater om ledelse og AI, erfaring, prosjekter og CV.",
     "keywords": "Mats Tyldum, CTO, teknologileder, utvikler, Bergen, Outlet Group"
   },
   "hero": {
@@ -138,14 +138,14 @@
           "role": "Team Lead og Utvikler",
           "company": "Sparebanken Vest",
           "period": "2022–2024",
-          "description": "Team lead og utvikler i et team med ansvar for bankens betalingstjenester.",
+          "description": "Ledet et team med ansvar for bankens betalingstjenester, og utviklet selv.",
           "highlights": []
         },
         {
           "role": "Utvikler",
           "company": "Bouvet",
           "period": "2019–2022",
-          "description": "Utvikler. Konsulentoppdrag hos Equinor 2021–2022. Deltid ved siden av studier 2019–2021.",
+          "description": "Konsulentoppdrag hos Equinor 2021–2022. Deltid ved siden av studier 2019–2021.",
           "highlights": []
         },
         {
@@ -159,7 +159,7 @@
           "role": "Studentassistent",
           "company": "Universitetet i Stavanger",
           "period": "2018",
-          "description": "Studentassistent i objektorientert programmering, datamaskinarkitektur samt algoritmer og datastrukturer.",
+          "description": "Objektorientert programmering, datamaskinarkitektur samt algoritmer og datastrukturer.",
           "highlights": []
         }
       ]
@@ -191,6 +191,10 @@
       "title": "Ferdigheter",
       "categories": [
         {
+          "name": "Ledelse",
+          "items": ["Teamledelse", "Teknologistrategi", "Teknisk arkitektur"]
+        },
+        {
           "name": "Frontend",
           "items": ["React", "TypeScript", "Next.js"]
         },
@@ -201,10 +205,6 @@
         {
           "name": "Cloud & DevOps",
           "items": ["Azure", "Kubernetes", "Docker", "CI/CD"]
-        },
-        {
-          "name": "Ledelse",
-          "items": ["Teamledelse", "Teknologistrategi", "Teknisk arkitektur"]
         }
       ]
     }
