@@ -28,7 +28,7 @@ src/
 │   └── sitemap.ts             # sitemap.xml
 ├── components/
 │   ├── hero.tsx               # Home intro: avatar, "# name", tagline
-│   ├── home-overview.tsx      # Home "## notes" / "## projects" / "## experience"
+│   ├── home-overview.tsx      # Home "## projects" / "## notes" / "## experience"
 │   ├── section-heading.tsx    # The markdown-style "## heading"
 │   ├── skill-list.tsx         # Skill rows on the CV
 │   ├── seasonal-ornament.tsx  # Footer easter egg for Christmas and New Year

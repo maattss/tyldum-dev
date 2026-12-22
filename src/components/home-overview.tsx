@@ -21,7 +21,7 @@ function withLink(paragraph: string, target?: Note["link"]) {
   );
 }
 
-/** Notes and projects, then a short look at the CV, drawn from the same
+/** Projects and notes, then a short look at the CV, drawn from the same
  *  messages as the CV page so the two never drift. */
 export async function HomeOverview({ locale }: { locale: string }) {
   const t = await getTranslations("home");
@@ -36,32 +36,6 @@ export async function HomeOverview({ locale }: { locale: string }) {
 
   return (
     <>
-      <section aria-labelledby="home-notes" className="pb-12">
-        <SectionHeading id="home-notes">
-          {t("notes.title")}
-          {locale !== NOTES_LANGUAGE && (
-            <span className="font-normal text-muted-foreground"> ({t("notes.languageHint")})</span>
-          )}
-        </SectionHeading>
-        <div lang={NOTES_LANGUAGE} className="mt-4 space-y-7">
-          {notes.map((note) => (
-            <article key={note.slug} id={note.slug}>
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-semibold">{note.title}</h3>
-                <time dateTime={note.date} className="shrink-0 font-mono text-[13px] text-muted-foreground">
-                  {note.date}
-                </time>
-              </div>
-              <div className="mt-1 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
-                {note.body.map((paragraph, index) => (
-                  <p key={index}>{withLink(paragraph, note.link)}</p>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section aria-labelledby="home-projects" className="pb-12">
         <SectionHeading id="home-projects">{t("projects.title")}</SectionHeading>
         <div className="mt-4 space-y-6">
@@ -91,6 +65,32 @@ export async function HomeOverview({ locale }: { locale: string }) {
               <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="home-notes" className="pb-12">
+        <SectionHeading id="home-notes">
+          {t("notes.title")}
+          {locale !== NOTES_LANGUAGE && (
+            <span className="font-normal text-muted-foreground"> ({t("notes.languageHint")})</span>
+          )}
+        </SectionHeading>
+        <div lang={NOTES_LANGUAGE} className="mt-4 space-y-7">
+          {notes.map((note) => (
+            <article key={note.slug} id={note.slug}>
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="font-semibold">{note.title}</h3>
+                <time dateTime={note.date} className="shrink-0 font-mono text-[13px] text-muted-foreground">
+                  {note.date}
+                </time>
+              </div>
+              <div className="mt-1 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+                {note.body.map((paragraph, index) => (
+                  <p key={index}>{withLink(paragraph, note.link)}</p>
+                ))}
+              </div>
             </article>
           ))}
         </div>

@@ -81,6 +81,12 @@ for (const { locale, messages } of locales) {
       }
     }
 
+    // Same order in both languages.
+    const sections = await page
+      .locator("main section[aria-labelledby]")
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-labelledby")));
+    expect(sections).toEqual(["home-projects", "home-notes", "home-experience"]);
+
     // The overview mirrors the four most recent CV roles and links to the CV.
     const roles = page.locator("#home-experience + ul > li");
     const items = messages.cv.experience.items.slice(0, 4);

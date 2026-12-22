@@ -28,8 +28,7 @@ export const notes: Note[] = [
     title: "Unge ledere",
     date: "2026-09",
     body: [
-      "I september startet jeg i Unge ledere, Agenda Vestlandets toårige program for 35 ledere i bergensområdet. Første samling var på Herdla, med «Hvem er jeg som leder?» og teamledelse som tema. Videre venter Vestlandskonferansen, en studietur til utlandet og en samling om politikk og påvirkning i Oslo.",
-      "Jeg bruker mye tid på å holde meg oppdatert teknisk. Ledelse fortjener like mye, men er lett å nedprioritere når hverdagen er full. Programmet gir meg faste stopp for å tenke over hvordan jeg leder, og et nettverk av ledere i regionen å lære av.",
+      "I september startet jeg i Unge ledere, Agenda Vestlandets toårige program for 35 ledere i bergensområdet. Ledelse er lett å nedprioritere når hverdagen er full. Programmet gir meg faste stopp for å tenke over hvordan jeg leder, og et nettverk å lære av.",
     ],
     link: {
       text: "Unge ledere",
@@ -41,9 +40,7 @@ export const notes: Note[] = [
     title: "Hvorfor jeg fortsatt koder",
     date: "2026-03",
     body: [
-      "Det er vanskelig å vurdere et arkitekturvalg eller et AI-verktøy man aldri har brukt selv. Derfor bygger jeg noe på egen hånd jevnlig.",
-      "Prosjektene under er laget sånn. De gir meg et sted å prøve nye verktøy før vi tar dem i bruk på jobb, og jeg merker selv hva som går fort og hva som tar tid.",
-      "Det gjør meg også til en bedre sparringspartner for utviklerne. Jeg vet hva jeg ber om når jeg ber om noe.",
+      "Det er vanskelig å vurdere et arkitekturvalg eller et AI-verktøy man aldri har brukt selv. Derfor bygger jeg jevnlig noe på egen hånd, som prosjektene på denne siden. Det gjør meg også til en bedre sparringspartner for utviklerne.",
     ],
   },
 ];
