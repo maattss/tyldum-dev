@@ -12,6 +12,8 @@ const themes = ["dark", "light"] as const;
 for (const theme of themes) {
   for (const route of routes) {
     test(`${route.name} (${theme})`, async ({ page }) => {
+      // Outside the season, so the footer ornament never lands in a baseline.
+      await page.clock.setFixedTime(new Date(2026, 9, 1, 12));
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.addInitScript((themeMode) => {
         localStorage.setItem("theme", themeMode);

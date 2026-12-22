@@ -71,7 +71,7 @@ for (const { locale, messages } of locales) {
       await expect(projects.nth(index)).toContainText(project.description);
       if (project.url) {
         await expect(
-          projects.nth(index).getByRole("link", { name: project.name }),
+          projects.nth(index).getByRole("link", { name: project.name, exact: true }),
         ).toHaveAttribute("href", project.url);
       }
       if (project.source) {

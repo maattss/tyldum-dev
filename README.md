@@ -31,6 +31,7 @@ src/
 │   ├── home-overview.tsx      # Home "## notes" / "## projects" / "## experience"
 │   ├── section-heading.tsx    # The markdown-style "## heading"
 │   ├── skill-list.tsx         # Skill rows, shared by home and CV
+│   ├── seasonal-ornament.tsx  # Footer easter egg in December
 │   ├── theme-toggle.tsx       # Light/dark button
 │   ├── theme-sync.tsx         # Re-applies the theme after a language switch
 │   ├── language-toggle.tsx    # The "no / en" switch
@@ -132,6 +133,10 @@ Decisions that are easy to undo by accident:
   OS preference, followed live. Switching language is a client-side navigation
   that remounts the root layout, and React resets `<html>`'s attributes on the
   way, so `ThemeSync` re-applies the theme before paint.
+- **Seasonal ornament.** A small Christmas tree stands on the footer line from
+  1 to 26 December and a firework rocket from 27 December to 1 January; clicking
+  them sets off snow or fireworks. The date is read in the browser, so the pages
+  stay static, and the effects load on click.
 - **Caching.** Files in `public/` keep their names when they change, so they
   are cached for a day (plus a week of stale-while-revalidate), not as
   immutable. Hashed build output under `/_next/static` is immutable via Next.

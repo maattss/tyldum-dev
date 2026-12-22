@@ -35,7 +35,7 @@
           "name": "tyldum.app",
           "description": "Appen jeg bruker til budsjett, trening, golf og huskelister.",
           "url": "",
-          "source": "https://github.com/maattss/tyldum-app"
+          "source": ""
         }
       ]
     }
@@ -47,7 +47,9 @@
     "label": "Språk"
   },
   "footer": {
-    "copyright": "© {year} Mats Tyldum"
+    "copyright": "© {year} Mats Tyldum",
+    "christmas": "God jul",
+    "newYear": "Godt nytt år"
   },
   "nav": {
     "cv": "CV",

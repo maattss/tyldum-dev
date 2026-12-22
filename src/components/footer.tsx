@@ -1,6 +1,7 @@
 import { cacheLife } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { COLUMN } from "@/lib/layout";
+import { SeasonalOrnament } from "./seasonal-ornament";
 
 // Prerendered with the page and refreshed daily, so the year rolls over on
 // 1 January without a deploy.
@@ -19,9 +20,10 @@ export async function Footer() {
       <div
         className={`${COLUMN} pt-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))]`}
       >
-        <p className="border-t border-border pt-6 font-mono text-xs text-muted-foreground">
-          {t("copyright", { year })}
-        </p>
+        <div className="relative border-t border-border pt-6 font-mono text-xs text-muted-foreground">
+          <SeasonalOrnament greetings={{ christmas: t("christmas"), newYear: t("newYear") }} />
+          <p>{t("copyright", { year })}</p>
+        </div>
       </div>
     </footer>
   );

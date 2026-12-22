@@ -35,7 +35,7 @@
           "name": "tyldum.app",
           "description": "The app I use for budgeting, training, golf and to-do lists.",
           "url": "",
-          "source": "https://github.com/maattss/tyldum-app"
+          "source": ""
         }
       ]
     }
@@ -47,7 +47,9 @@
     "label": "Language"
   },
   "footer": {
-    "copyright": "© {year} Mats Tyldum"
+    "copyright": "© {year} Mats Tyldum",
+    "christmas": "Merry Christmas",
+    "newYear": "Happy New Year"
   },
   "nav": {
     "cv": "CV",
@@ -90,7 +92,7 @@
           "period": "2024–2026",
           "description": "Led a team of 10 responsible for developing and maintaining the bank's payment services.",
           "highlights": [
-            "Delivered «the red button» in the fraud project «Et steg foran»: it blocks the account and BankID within seconds of an identity theft alert.",
+            "Delivered “the red button” in the fraud project “Et steg foran”: it blocks the account and BankID within seconds of an identity theft alert.",
             "Drove technical upgrades and the retirement of legacy systems in preparation for the merger of Sparebanken Vest and Sparebanken Sør."
           ]
         },
@@ -105,7 +107,7 @@
           "role": "Developer",
           "company": "Bouvet",
           "period": "2019–2022",
-          "description": "Developer. Consulting engagement at Equinor, 2021-2022. Part-time alongside studies, 2019-2021",
+          "description": "Developer. Consulting engagement at Equinor, 2021–2022. Part-time alongside studies, 2019–2021.",
           "highlights": []
         },
         {

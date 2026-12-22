@@ -46,9 +46,11 @@ export async function HomeOverview({ locale }: { locale: string }) {
         <div lang={NOTES_LANGUAGE} className="mt-4 space-y-7">
           {notes.map((note) => (
             <article key={note.slug} id={note.slug}>
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+              <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-semibold">{note.title}</h3>
-                <p className="shrink-0 font-mono text-[13px] text-muted-foreground">{note.date}</p>
+                <time dateTime={note.date} className="shrink-0 font-mono text-[13px] text-muted-foreground">
+                  {note.date}
+                </time>
               </div>
               <div className="mt-1 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                 {note.body.map((paragraph, index) => (
@@ -76,7 +78,12 @@ export async function HomeOverview({ locale }: { locale: string }) {
                   )}
                 </h3>
                 {project.source && (
-                  <a href={project.source} className={`shrink-0 font-mono text-[13px] ${link}`}>
+                  <a
+                    href={project.source}
+                    // Every project has a "source" link; say which one this is.
+                    aria-label={`${t("projects.source")}: ${project.name}`}
+                    className={`shrink-0 font-mono text-[13px] ${link}`}
+                  >
                     {t("projects.source")}
                   </a>
                 )}
