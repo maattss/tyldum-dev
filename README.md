@@ -30,8 +30,8 @@ src/
 │   ├── hero.tsx               # Home intro: avatar, "# name", tagline
 │   ├── home-overview.tsx      # Home "## notes" / "## projects" / "## experience"
 │   ├── section-heading.tsx    # The markdown-style "## heading"
-│   ├── skill-list.tsx         # Skill rows, shared by home and CV
-│   ├── seasonal-ornament.tsx  # Footer easter egg in December
+│   ├── skill-list.tsx         # Skill rows on the CV
+│   ├── seasonal-ornament.tsx  # Footer easter egg for Christmas and New Year
 │   ├── theme-toggle.tsx       # Light/dark button
 │   ├── theme-sync.tsx         # Re-applies the theme after a language switch
 │   ├── language-toggle.tsx    # The "no / en" switch
@@ -46,6 +46,8 @@ src/
 │   ├── content-schemas.ts     # Runtime validation of CV content
 │   ├── fonts.ts               # IBM Plex, shared by the layout and the 404 page
 │   ├── layout.ts              # The shared 720px reading column
+│   ├── season.ts              # Which dates show the tree or the rocket
+│   ├── season-effects.ts      # Snow and fireworks, loaded on click
 │   ├── site.ts                # Canonical URLs and profile links
 │   └── theme/                 # Theme colours + the inline no-flash script
 └── proxy.ts                   # next-intl middleware (locale redirects)
@@ -66,7 +68,7 @@ Then head over to [http://localhost:3000](http://localhost:3000).
 pnpm check:i18n   # Ensure no/en translation structure stays in sync
 pnpm lint         # ESLint checks
 pnpm typecheck    # tsc --noEmit (run after `pnpm build`, it needs .next/types)
-pnpm test:ui      # Build + Playwright (screenshots, content, print, theme)
+pnpm test:ui      # Build + Playwright (screenshots, content, print, theme, season)
 ```
 
 The Playwright suite:
@@ -87,6 +89,9 @@ The Playwright suite:
   the visitor picks, the toggle flips light/dark and remembers it, and the
   choice survives a language switch.
 - `theme-color.spec.ts`: the browser/status-bar colour matches the theme.
+- `seasonal-ornament.spec.ts`: the footer tree and rocket show on the right
+  dates, clicking greets the visitor, and reduced motion skips the animation.
+  The screenshot tests pin the date outside the season.
 
 The **Performance Budget** workflow runs Lighthouse CI on every PR and push to
 `main`. Besides score and Core Web Vitals thresholds, `lighthouserc.json` caps
@@ -95,7 +100,7 @@ the bytes a page may transfer: 205 KB of JavaScript and 330 KB in total, about
 JS figure is mostly React and the Next.js runtime, and Lighthouse also counts
 the CV route Next prefetches and the two Vercel analytics scripts (which 404
 outside Vercel). A new client-side dependency will trip the budget unless it
-is loaded on demand, as the theme toggle's confetti is.
+is loaded on demand, as the confetti, snow and fireworks are.
 
 Lint, typecheck and the i18n check run in the **UI Regression** workflow only;
 the Performance Budget workflow just builds and runs Lighthouse.
@@ -144,10 +149,10 @@ Decisions that are easy to undo by accident:
   `script-src`: a strict one needs a per-request nonce, which would make every
   page dynamic. It still sets `base-uri`, `object-src`, `frame-ancestors` and
   `form-action`.
-- **Content.** All CV text lives in `src/i18n/messages/{no,en}.json`. The home
-  page, CV, print layout, 404 page, `llms.txt`, JSON-LD and web manifest all
-  read from there, and
-  `pnpm check:i18n` keeps the two locales in step.
+- **Content.** All CV and project text lives in
+  `src/i18n/messages/{no,en}.json`; the home page notes are Norwegian only and
+  live in `src/content/notes.ts`. The home page, CV, print layout, 404 page, `llms.txt`, JSON-LD and web manifest all
+  read from the messages, and `pnpm check:i18n` keeps the two locales in step.
 - **Search.** `sitemap.xml` lists both locales with `hreflang` alternates, and
   every page sets its own canonical URL and Open Graph `url`. Titles lead with
   the name, since that is what people search for. A page that sets its own

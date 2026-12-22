@@ -18,7 +18,10 @@ export const notes: Note[] = [
     slug: "ai-agenter",
     title: "Slik bruker vi AI-agenter",
     date: "2026-11",
-    body: ["Alle utviklerne i Outlet Group bruker Claude Code. Enkle issues gir vi til en agent, som lager en PR. Agentene lager nå også PR-er for nye versjoner av avhengigheter og sikkerhetsfikser, og skanner koden for sårbarheter. Det vi før utsatte, blir nå gjort med en gang."],
+    body: [
+      "Alle utviklerne i Outlet Group bruker Claude Code. Enkle issues går rett til en agent, som lager en PR. Agentene oppdaterer også avhengigheter, lager sikkerhetsfikser og skanner koden for sårbarheter.",
+      "Etter at vi begynte med dette, har vi sett en massiv økning i antall endringer og PR-er. Ting vi før utsatte, blir nå gjort med en gang.",
+    ],
   },
   {
     slug: "unge-ledere",
