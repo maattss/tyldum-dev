@@ -46,6 +46,13 @@
   --ring: #4ea7fc;
 }
 
+/* Seasonal footer ornament: the tree lights and the rocket's fuse. */
+@keyframes twinkle {
+  50% {
+    opacity: 0.3;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

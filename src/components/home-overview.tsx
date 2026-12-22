@@ -1,18 +1,72 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { parseCvExperienceItems, parseCvSkillCategories } from "@/lib/content-schemas";
+import { parseCvExperienceItems } from "@/lib/content-schemas";
 import { SectionHeading } from "./section-heading";
-import { SkillList } from "./skill-list";
 
-/** A short look at the CV, drawn from the same messages so the two never drift. */
+interface Note {
+  slug: string;
+  title: string;
+  /** ISO month, shown as written. */
+  date: string;
+  body: string[];
+  /** Turns the first occurrence of `text` in the body into a link; empty for none. */
+  link: { text: string; href: string };
+}
+
+const link = "text-primary underline decoration-1 underline-offset-4 hover:decoration-2";
+
+/** Renders `paragraph` with the first occurrence of `target.text` as a link. */
+function withLink(paragraph: string, target: Note["link"]) {
+  const at = target.text ? paragraph.indexOf(target.text) : -1;
+  if (at < 0) return paragraph;
+  return (
+    <>
+      {paragraph.slice(0, at)}
+      <a href={target.href} className={link}>
+        {target.text}
+      </a>
+      {paragraph.slice(at + target.text.length)}
+    </>
+  );
+}
+
+/** Notes, a short look at the CV (drawn from the same messages as the CV page
+ *  so the two never drift), then projects. */
 export async function HomeOverview({ locale }: { locale: string }) {
   const t = await getTranslations("home");
   const cv = await getTranslations("cv");
+  const notes = t.raw("notes.items") as Note[];
+  const projects = t.raw("projects.items") as {
+    name: string;
+    description: string;
+    url: string;
+    source: string;
+  }[];
   const jobs = parseCvExperienceItems(cv.raw("experience.items"), locale).slice(0, 4);
-  const skillCategories = parseCvSkillCategories(cv.raw("skills.categories"), locale);
 
   return (
     <>
+      <section aria-labelledby="home-notes" className="pb-12">
+        <SectionHeading id="home-notes">{t("notes.title")}</SectionHeading>
+        <div className="mt-4 space-y-7">
+          {notes.map((note) => (
+            <article key={note.slug} id={note.slug}>
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="font-semibold">{note.title}</h3>
+                <time dateTime={note.date} className="shrink-0 font-mono text-[13px] text-muted-foreground">
+                  {note.date}
+                </time>
+              </div>
+              <div className="mt-1 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+                {note.body.map((paragraph, index) => (
+                  <p key={index}>{withLink(paragraph, note.link)}</p>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section aria-labelledby="home-experience" className="pb-12">
         <SectionHeading id="home-experience">{cv("experience.title")}</SectionHeading>
         <ul className="mt-4 space-y-3.5">
@@ -31,18 +85,44 @@ export async function HomeOverview({ locale }: { locale: string }) {
           ))}
         </ul>
         <p className="mt-5 text-[15px]">
-          <Link
-            href="/cv"
-            className="text-primary underline decoration-1 underline-offset-4 hover:decoration-2"
-          >
+          <Link href="/cv" className={link}>
             {t("fullCv")}
           </Link>
         </p>
       </section>
 
-      <section aria-labelledby="home-skills" className="pb-24">
-        <SectionHeading id="home-skills">{cv("skills.title")}</SectionHeading>
-        <SkillList categories={skillCategories} />
+      <section aria-labelledby="home-projects" className="pb-24">
+        <SectionHeading id="home-projects">{t("projects.title")}</SectionHeading>
+        <div className="mt-4 space-y-6">
+          {projects.map((project) => (
+            <article key={project.name}>
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="font-semibold">
+                  {project.url ? (
+                    <a href={project.url} className={link}>
+                      {project.name}
+                    </a>
+                  ) : (
+                    project.name
+                  )}
+                </h3>
+                {project.source && (
+                  <a
+                    href={project.source}
+                    // Every project has a "source" link; say which one this is.
+                    aria-label={`${t("projects.source")}: ${project.name}`}
+                    className={`shrink-0 font-mono text-[13px] ${link}`}
+                  >
+                    {t("projects.source")}
+                  </a>
+                )}
+              </div>
+              <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
+                {project.description}
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
     </>
   );

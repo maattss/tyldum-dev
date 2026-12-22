@@ -36,7 +36,7 @@ for (const { locale, messages } of locales) {
       page.getByRole("heading", { level: 1, name: messages.hero.name }),
     ).toBeVisible();
     // Exact: the same words also open the first experience line.
-    await expect(page.getByText(`${messages.hero.tagline}.`, { exact: true })).toBeVisible();
+    await expect(page.getByText(messages.hero.tagline, { exact: true })).toBeVisible();
     // The intro is rich text; its links are checked separately below.
     const intro = messages.hero.description.replace(/<\/?\w+>/g, "");
     await expect(page.getByText(intro)).toBeVisible();
@@ -49,6 +49,42 @@ for (const { locale, messages } of locales) {
       "href",
       "https://github.com/maattss",
     );
+
+    const notes = messages.home.notes.items;
+    const noteList = page.locator('section[aria-labelledby="home-notes"]');
+    await expect(noteList.locator("article")).toHaveCount(notes.length);
+    for (const note of notes) {
+      await expect(noteList).toContainText(note.title);
+      for (const paragraph of note.body) await expect(noteList).toContainText(paragraph);
+      if (note.link.text) {
+        await expect(noteList.getByRole("link", { name: note.link.text })).toHaveAttribute(
+          "href",
+          note.link.href,
+        );
+      }
+    }
+    const projects = page.locator('section[aria-labelledby="home-projects"] article');
+    const projectItems = messages.home.projects.items;
+    await expect(projects).toHaveCount(projectItems.length);
+    for (const [index, project] of projectItems.entries()) {
+      await expect(projects.nth(index)).toContainText(project.description);
+      if (project.url) {
+        await expect(
+          projects.nth(index).getByRole("link", { name: project.name, exact: true }),
+        ).toHaveAttribute("href", project.url);
+      }
+      if (project.source) {
+        await expect(
+          projects.nth(index).getByRole("link", { name: messages.home.projects.source }),
+        ).toHaveAttribute("href", project.source);
+      }
+    }
+
+    // Same order in both languages.
+    const sections = await page
+      .locator("main section[aria-labelledby]")
+      .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-labelledby")));
+    expect(sections).toEqual(["home-notes", "home-experience", "home-projects"]);
 
     // The overview mirrors the four most recent CV roles and links to the CV.
     const roles = page.locator("#home-experience + ul > li");
