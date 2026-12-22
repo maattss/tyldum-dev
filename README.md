@@ -28,7 +28,7 @@ src/
 │   └── sitemap.ts             # sitemap.xml
 ├── components/
 │   ├── hero.tsx               # Home intro: avatar, "# name", tagline
-│   ├── home-overview.tsx      # Home "## projects" / "## notes" / "## experience"
+│   ├── home-overview.tsx      # Home "## notes" / "## experience" / "## projects"
 │   ├── section-heading.tsx    # The markdown-style "## heading"
 │   ├── skill-list.tsx         # Skill rows on the CV
 │   ├── seasonal-ornament.tsx  # Footer easter egg for Christmas and New Year
@@ -38,10 +38,8 @@ src/
 │   └── ...                    # Header, footer, CV entries, JSON-LD
 ├── i18n/
 │   ├── config.ts              # Locales
-│   ├── messages/              # Translations; all CV content lives here
+│   ├── messages/              # Translations; all CV, note and project text
 │   └── ...                    # next-intl setup
-├── content/
-│   └── notes.ts               # The home page notes (Norwegian only)
 ├── lib/
 │   ├── content-schemas.ts     # Runtime validation of CV content
 │   ├── fonts.ts               # IBM Plex, shared by the layout and the 404 page
@@ -149,9 +147,8 @@ Decisions that are easy to undo by accident:
   `script-src`: a strict one needs a per-request nonce, which would make every
   page dynamic. It still sets `base-uri`, `object-src`, `frame-ancestors` and
   `form-action`.
-- **Content.** All CV and project text lives in
-  `src/i18n/messages/{no,en}.json`; the home page notes are Norwegian only and
-  live in `src/content/notes.ts`. The home page, CV, print layout, 404 page, `llms.txt`, JSON-LD and web manifest all
+- **Content.** All CV, note and project text lives in
+  `src/i18n/messages/{no,en}.json`. The home page, CV, print layout, 404 page, `llms.txt`, JSON-LD and web manifest all
   read from the messages, and `pnpm check:i18n` keeps the two locales in step.
 - **Search.** `sitemap.xml` lists both locales with `hreflang` alternates, and
   every page sets its own canonical URL and Open Graph `url`. Titles lead with

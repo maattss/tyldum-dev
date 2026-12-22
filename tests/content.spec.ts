@@ -2,7 +2,6 @@ import { expect, test, type Page } from "@playwright/test";
 
 import enMessages from "../src/i18n/messages/en.json";
 import noMessages from "../src/i18n/messages/no.json";
-import { notes } from "../src/content/notes";
 
 /**
  * Screenshot comparisons only cover the viewport and tolerate a small pixel
@@ -51,13 +50,13 @@ for (const { locale, messages } of locales) {
       "https://github.com/maattss",
     );
 
-    // The notes are Norwegian in both locales, and marked as such.
-    const noteList = page.locator('section[aria-labelledby="home-notes"] [lang="no"]');
+    const notes = messages.home.notes.items;
+    const noteList = page.locator('section[aria-labelledby="home-notes"]');
     await expect(noteList.locator("article")).toHaveCount(notes.length);
     for (const note of notes) {
       await expect(noteList).toContainText(note.title);
       for (const paragraph of note.body) await expect(noteList).toContainText(paragraph);
-      if (note.link) {
+      if (note.link.text) {
         await expect(noteList.getByRole("link", { name: note.link.text })).toHaveAttribute(
           "href",
           note.link.href,
@@ -85,7 +84,7 @@ for (const { locale, messages } of locales) {
     const sections = await page
       .locator("main section[aria-labelledby]")
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-labelledby")));
-    expect(sections).toEqual(["home-projects", "home-notes", "home-experience"]);
+    expect(sections).toEqual(["home-notes", "home-experience", "home-projects"]);
 
     // The overview mirrors the four most recent CV roles and links to the CV.
     const roles = page.locator("#home-experience + ul > li");

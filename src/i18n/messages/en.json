@@ -13,7 +13,45 @@
     "fullCv": "Read the full CV",
     "notes": {
       "title": "Notes",
-      "languageHint": "in Norwegian"
+      "items": [
+        {
+          "slug": "ai-agenter",
+          "title": "How we use AI agents",
+          "date": "2026-11",
+          "body": [
+            "Every developer at Outlet Group uses Claude Code. Simple issues go straight to an agent, which opens a PR. The agents also update dependencies and make security fixes.",
+            "Since we started doing this, we've seen a massive increase in the number of changes and PRs. Things we used to put off now get done right away."
+          ],
+          "link": {
+            "text": "",
+            "href": ""
+          }
+        },
+        {
+          "slug": "unge-ledere",
+          "title": "Unge ledere (Young Leaders)",
+          "date": "2026-09",
+          "body": [
+            "In September I joined Unge ledere, Agenda Vestlandet's two-year programme for 35 leaders in the Bergen area. Leadership is easy to put off when the days are full. The programme gives me regular stops to think about how I lead, and a network to learn from."
+          ],
+          "link": {
+            "text": "Unge ledere",
+            "href": "https://www.sparebankennorge.no/agendavestlandet/unge-ledere"
+          }
+        },
+        {
+          "slug": "hvorfor-jeg-fortsatt-koder",
+          "title": "Why I still code",
+          "date": "2026-03",
+          "body": [
+            "It's hard to judge an architecture choice or an AI tool you've never used yourself. That's why I regularly build something on my own, like the projects below. It also makes me a better sparring partner for the developers."
+          ],
+          "link": {
+            "text": "",
+            "href": ""
+          }
+        }
+      ]
     },
     "projects": {
       "title": "Projects",
