@@ -18,7 +18,7 @@ export async function Footer() {
   return (
     <footer className="mt-auto print:hidden">
       <div
-        className={`${COLUMN} pt-6 pb-[calc(2.5rem+env(safe-area-inset-bottom))]`}
+        className={`${COLUMN} pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))]`}
       >
         <div className="relative border-t border-border pt-6 font-mono text-xs text-muted-foreground">
           <SeasonalOrnament greetings={{ christmas: t("christmas"), newYear: t("newYear") }} />

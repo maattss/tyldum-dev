@@ -49,7 +49,7 @@ export async function HomeOverview() {
         </div>
       </section>
 
-      <section aria-labelledby="home-projects" className="pb-24">
+      <section aria-labelledby="home-projects" className="pb-12">
         <SectionHeading id="home-projects">{t("projects.title")}</SectionHeading>
         <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{t("projects.intro")}</p>
         <div className="mt-4 space-y-6">
