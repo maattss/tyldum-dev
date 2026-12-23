@@ -102,6 +102,12 @@
           "description": "A TV guide without ads. Shows the big broadcasts of the coming week, mostly sports, and what's on TV now.",
           "url": "https://tv.tyldum.app",
           "source": "https://github.com/maattss/tv-guide"
+        },
+        {
+          "name": "malagainvitational.golf",
+          "description": "The website for our annual golf tournament, Málaga Invitational. It has the schedule, tee times, and rules in one place.",
+          "url": "https://malagainvitational.golf",
+          "source": "https://github.com/maattss/malaga-invitational"
         }
       ]
     }
