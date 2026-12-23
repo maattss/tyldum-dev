@@ -132,8 +132,6 @@ export default async function CVPage({
           />
         </header>
 
-        <p className="leading-relaxed text-muted-foreground print:text-[13px]">{t("summary")}</p>
-
         <section aria-labelledby="cv-experience">
           <SectionHeading id="cv-experience">{t("experience.title")}</SectionHeading>
           <div className="mt-5 space-y-7 print:mt-2 print:space-y-2">

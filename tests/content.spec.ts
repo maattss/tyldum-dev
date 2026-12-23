@@ -109,7 +109,6 @@ for (const { locale, messages } of locales) {
     await expect(
       page.locator("main header").getByText(messages.cv.subtitle, { exact: true }),
     ).toBeVisible();
-    await expect(page.getByText(messages.cv.summary)).toBeVisible();
 
     // Earlier roles live behind a toggle; expand it before asserting on them.
     await page

@@ -216,7 +216,7 @@
       ]
     },
     "courses": {
-      "title": "Courses & Certifications",
+      "title": "Courses",
       "items": [
         {
           "name": "Unge ledere (Young Leaders)",
@@ -229,22 +229,12 @@
           "provider": "Alcor Academy",
           "period": "2022",
           "description": "The Walking, Running, and Flying modules."
-        },
-        {
-          "name": "Azure Fundamentals (AZ-900)",
-          "provider": "Microsoft",
-          "period": "2022",
-          "description": ""
         }
       ]
     },
     "skills": {
       "title": "Skills",
       "categories": [
-        {
-          "name": "Leadership",
-          "items": ["Team Leadership", "Technical Roadmapping", "Technical Architecture"]
-        },
         {
           "name": "Frontend",
           "items": ["React", "TypeScript", "Next.js"]

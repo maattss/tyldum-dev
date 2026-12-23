@@ -11,10 +11,6 @@ export default function CVLoading() {
         </div>
         <div className="h-[88px] w-[88px] shrink-0 rounded-[14px] bg-muted" />
       </div>
-      <div className="mt-12 space-y-2">
-        <div className="h-5 w-full rounded bg-muted" />
-        <div className="h-5 w-3/4 rounded bg-muted" />
-      </div>
       <div className="mt-12 space-y-7">
         <div className="h-5 w-28 rounded bg-muted" />
         {Array.from({ length: 3 }, (_, index) => (
