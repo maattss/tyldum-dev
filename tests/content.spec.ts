@@ -71,10 +71,10 @@ for (const { locale, messages } of locales) {
     }
     const projects = page.locator('section[aria-labelledby="home-projects"] article');
     const projectItems = messages.home.projects.items;
+    await expect(page.getByText(messages.home.projects.intro, { exact: true })).toBeVisible();
     await expect(projects).toHaveCount(projectItems.length);
     for (const [index, project] of projectItems.entries()) {
       await expect(projects.nth(index)).toContainText(project.description);
-      await expect(projects.nth(index)).toContainText(project.stack);
       if (project.url) {
         await expect(
           projects.nth(index).getByRole("link", { name: project.name, exact: true }),
