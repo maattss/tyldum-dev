@@ -66,44 +66,41 @@
         },
         {
           "slug": "hvorfor-jeg-fortsatt-koder",
-          "title": "Why I still code",
+          "title": "Why I still build",
           "date": "2026-03",
           "body": [
-            "It's hard to judge an architecture choice or an AI tool you've never used yourself. That's why I regularly build something on my own, like the projects below. It also makes me a better sparring partner for the developers."
+            "It's hard to judge an AI tool you've never used yourself. That's why I regularly build something in my spare time, like the projects below. It also makes me a better sparring partner for the developers."
           ],
           "links": []
         }
       ]
     },
     "projects": {
-      "title": "Projects",
+      "title": "Side projects",
+      "intro": "Built in my spare time to learn what the AI tools can do.",
       "source": "source",
       "items": [
         {
           "name": "tyldum.app",
-          "description": "My personal app, built for one user. It keeps track of training, budget, to-do lists, and anything else I need.",
-          "stack": "React, TypeScript, Hono, Postgres",
+          "description": "My personal app for training, budget, and to-do lists. The most complete of the projects, with a database and integrations.",
           "url": "https://tyldum.app",
           "source": "https://github.com/maattss/tyldum-app"
         },
         {
           "name": "ferjetider.fyi",
-          "description": "An app for the ferries between Stavanger and Bergen. Shows the next departure with live data from Entur, and which ferry you'll make on the next crossing.",
-          "stack": "React, TypeScript, Tailwind",
+          "description": "Shows the next ferry between Stavanger and Bergen, with live data from Entur.",
           "url": "https://ferjetider.fyi",
           "source": "https://github.com/maattss/ferjetider"
         },
         {
           "name": "spionspill.lol",
-          "description": "A game where you pass one phone around. Everyone is told where you are, except the spy. Then you have to work out who it is.",
-          "stack": "React, TypeScript, Vite",
+          "description": "Party game on a single phone.",
           "url": "https://spionspill.lol",
           "source": "https://github.com/maattss/spy-game"
         },
         {
           "name": "malagainvitational.golf",
-          "description": "The website for our annual golf tournament, Málaga Invitational. It has the schedule, tee times, and rules in one place.",
-          "stack": "Vue, TypeScript, Tailwind",
+          "description": "Website for my friend group's annual golf tournament.",
           "url": "https://malagainvitational.golf",
           "source": "https://github.com/maattss/malaga-invitational"
         }

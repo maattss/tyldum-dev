@@ -66,44 +66,41 @@
         },
         {
           "slug": "hvorfor-jeg-fortsatt-koder",
-          "title": "Hvorfor jeg fortsatt koder",
+          "title": "Hvorfor jeg fortsatt bygger",
           "date": "2026-03",
           "body": [
-            "Det er vanskelig å vurdere et arkitekturvalg eller et AI-verktøy man aldri har brukt selv. Derfor bygger jeg jevnlig noe på egen hånd, som prosjektene under. Det gjør meg også til en bedre sparringspartner for utviklerne."
+            "Det er vanskelig å vurdere et AI-verktøy man aldri har brukt selv. Derfor bygger jeg jevnlig noe på fritiden, som prosjektene under. Det gjør meg også til en bedre sparringspartner for utviklerne."
           ],
           "links": []
         }
       ]
     },
     "projects": {
-      "title": "Prosjekter",
+      "title": "Hobbyprosjekter",
+      "intro": "Laget på fritiden for å bli kjent med hva AI-verktøyene klarer.",
       "source": "kildekode",
       "items": [
         {
           "name": "tyldum.app",
-          "description": "Min personlige app, laget for én bruker. Holder styr på trening, budsjett, huskelister og alt annet jeg har bruk for.",
-          "stack": "React, TypeScript, Hono, Postgres",
+          "description": "Min personlige app for trening, budsjett og huskelister. Den mest komplette av prosjektene, med database og integrasjoner.",
           "url": "https://tyldum.app",
           "source": "https://github.com/maattss/tyldum-app"
         },
         {
           "name": "ferjetider.fyi",
-          "description": "En app for ferjene mellom Stavanger og Bergen. Viser neste avgang med sanntid fra Entur, og hvilken ferje du rekker på neste samband.",
-          "stack": "React, TypeScript, Tailwind",
+          "description": "Viser neste ferje mellom Stavanger og Bergen, med sanntid fra Entur.",
           "url": "https://ferjetider.fyi",
           "source": "https://github.com/maattss/ferjetider"
         },
         {
           "name": "spionspill.lol",
-          "description": "Et spill der telefonen sendes rundt. Alle får vite hvor dere er, bortsett fra spionen. Så gjelder det å avsløre hvem det er.",
-          "stack": "React, TypeScript, Vite",
+          "description": "Partyspill på én telefon.",
           "url": "https://spionspill.lol",
           "source": "https://github.com/maattss/spy-game"
         },
         {
           "name": "malagainvitational.golf",
-          "description": "Nettsiden til vår årlige golfturnering, Málaga Invitational. Samler program, tee-tider og regler på ett sted.",
-          "stack": "Vue, TypeScript, Tailwind",
+          "description": "Nettside for kompisgjengens årlige golfturnering.",
           "url": "https://malagainvitational.golf",
           "source": "https://github.com/maattss/malaga-invitational"
         }

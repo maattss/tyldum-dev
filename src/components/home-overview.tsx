@@ -22,8 +22,6 @@ export async function HomeOverview() {
   const projects = t.raw("projects.items") as {
     name: string;
     description: string;
-    /** What it is built with, kept to a few names. */
-    stack: string;
     url: string;
     source: string;
   }[];
@@ -53,6 +51,7 @@ export async function HomeOverview() {
 
       <section aria-labelledby="home-projects" className="pb-24">
         <SectionHeading id="home-projects">{t("projects.title")}</SectionHeading>
+        <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{t("projects.intro")}</p>
         <div className="mt-4 space-y-6">
           {projects.map((project) => (
             <article key={project.name}>
@@ -80,7 +79,6 @@ export async function HomeOverview() {
               <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground">
                 {project.description}
               </p>
-              <p className="mt-1 font-mono text-[13px] text-muted-foreground">{project.stack}</p>
             </article>
           ))}
         </div>
