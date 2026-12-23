@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { parseCvExperienceItems } from "@/lib/content-schemas";
@@ -9,23 +10,25 @@ interface Note {
   /** ISO month, shown as written. */
   date: string;
   body: string[];
-  /** Turns the first occurrence of `text` in the body into a link; empty for none. */
-  link: { text: string; href: string };
+  /** Turns the first occurrence of each `text` in a paragraph into a link. */
+  links: { text: string; href: string }[];
 }
 
 const link = "text-primary underline decoration-1 underline-offset-4 hover:decoration-2";
 
-/** Renders `paragraph` with the first occurrence of `target.text` as a link. */
-function withLink(paragraph: string, target: Note["link"]) {
-  const at = target.text ? paragraph.indexOf(target.text) : -1;
-  if (at < 0) return paragraph;
+/** Renders `text` with the first occurrence of each target's text as a link. */
+function withLinks(text: string, targets: Note["links"]): ReactNode {
+  const [target, ...rest] = targets;
+  if (!target) return text;
+  const at = text.indexOf(target.text);
+  if (at < 0) return withLinks(text, rest);
   return (
     <>
-      {paragraph.slice(0, at)}
+      {withLinks(text.slice(0, at), rest)}
       <a href={target.href} className={link}>
         {target.text}
       </a>
-      {paragraph.slice(at + target.text.length)}
+      {withLinks(text.slice(at + target.text.length), rest)}
     </>
   );
 }
@@ -59,7 +62,7 @@ export async function HomeOverview({ locale }: { locale: string }) {
               </div>
               <div className="mt-1 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                 {note.body.map((paragraph, index) => (
-                  <p key={index}>{withLink(paragraph, note.link)}</p>
+                  <p key={index}>{withLinks(paragraph, note.links)}</p>
                 ))}
               </div>
             </article>

@@ -15,17 +15,40 @@
       "title": "Notes",
       "items": [
         {
+          "slug": "fremtiden-for-programvareutvikling",
+          "title": "The future of software development",
+          "date": "2026-12",
+          "body": [
+            "Agents will write almost all of the code. It will then be faster to build something and try it than to plan it, and small teams can take responsibility for what used to need many more people.",
+            "Developers will be just as important, but the role will be a different one. What matters most will be understanding the problem, keeping the architecture coherent and owning the quality of what gets built.",
+            "I very much agree with a lot of what Boris Cherny writes in We are entering the software singularity."
+          ],
+          "links": [
+            {
+              "text": "We are entering the software singularity",
+              "href": "https://borischerny.com/ai/2026/12/21/software-singularity.html"
+            }
+          ]
+        },
+        {
           "slug": "ai-agenter",
           "title": "How we use AI agents",
           "date": "2026-11",
           "body": [
             "Every developer at Outlet Group uses Claude Code. Simple issues go straight to an agent, which opens a PR. The agents also update dependencies and make security fixes.",
-            "Since we started doing this, we've seen a massive increase in the number of changes and PRs. Things we used to put off now get done right away."
+            "Since we started doing this, we've seen a massive increase in the number of changes and PRs. Things we used to put off now get done right away.",
+            "Vercel and Shopify are seeing similar growth in PRs. For them, the number of serious incidents per PR has also dropped sharply. The future is exciting."
           ],
-          "link": {
-            "text": "",
-            "href": ""
-          }
+          "links": [
+            {
+              "text": "Vercel",
+              "href": "https://x.com/rauchg/status/2133635805621129381"
+            },
+            {
+              "text": "Shopify",
+              "href": "https://x.com/jmwind/status/2133007274528379291"
+            }
+          ]
         },
         {
           "slug": "unge-ledere",
@@ -34,10 +57,12 @@
           "body": [
             "In September I joined Unge ledere, Agenda Vestlandet's two-year programme for 35 leaders in the Bergen area. Leadership is easy to put off when the days are full. The programme gives me regular stops to think about how I lead, and a network to learn from."
           ],
-          "link": {
-            "text": "Unge ledere",
-            "href": "https://www.sparebankennorge.no/agendavestlandet/unge-ledere"
-          }
+          "links": [
+            {
+              "text": "Unge ledere",
+              "href": "https://www.sparebankennorge.no/agendavestlandet/unge-ledere"
+            }
+          ]
         },
         {
           "slug": "hvorfor-jeg-fortsatt-koder",
@@ -46,10 +71,7 @@
           "body": [
             "It's hard to judge an architecture choice or an AI tool you've never used yourself. That's why I regularly build something on my own, like the projects below. It also makes me a better sparring partner for the developers."
           ],
-          "link": {
-            "text": "",
-            "href": ""
-          }
+          "links": []
         }
       ]
     },
@@ -65,15 +87,15 @@
         },
         {
           "name": "spionspill.lol",
-          "description": "A party game played on one phone. Everyone knows the location, except the spy.",
+          "description": "A game where you pass one phone around. Everyone is told where you are, except the spy. Then you have to work out who it is.",
           "url": "https://spionspill.lol",
           "source": "https://github.com/maattss/spy-game"
         },
         {
           "name": "tyldum.app",
-          "description": "The app I use for budgeting, training, golf and to-do lists.",
+          "description": "My personal app, built for one user. It keeps track of training, budget, to-do lists and anything else I need.",
           "url": "",
-          "source": ""
+          "source": "https://github.com/maattss/tyldum-app"
         }
       ]
     }
