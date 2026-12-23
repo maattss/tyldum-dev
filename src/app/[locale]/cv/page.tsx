@@ -92,7 +92,7 @@ export default async function CVPage({
     <div className={`${COLUMN} py-12 sm:py-16 print:max-w-none print:px-0 print:py-0`}>
       <CvProfileJsonLd locale={locale} />
       <div className="space-y-12 print:space-y-3.5">
-        <header className="flex items-start justify-between gap-6 print:border-b print:border-border print:pb-4">
+        <header className="flex items-start justify-between gap-6 print:border-b print:border-border print:pb-3">
           <div className="min-w-0">
             <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.03em] sm:text-[40px] print:text-[26px]">
               <span className="mr-3 font-mono font-normal text-primary print:hidden" aria-hidden="true">
@@ -187,7 +187,7 @@ export default async function CVPage({
         </section>
 
         {/* Paper goes stale; point at the version that stays current. */}
-        <p className="hidden border-t border-border pt-3 font-mono text-[11px] text-muted-foreground print:block">
+        <p className="hidden font-mono text-[11px] text-muted-foreground print:block">
           {t("onlineVersion", { url: `tyldum.dev/${locale}/cv` })}
         </p>
       </div>
