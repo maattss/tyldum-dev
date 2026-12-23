@@ -100,7 +100,7 @@
         },
         {
           "name": "malagainvitational.golf",
-          "description": "Nettside for vår årlige golfturnering.",
+          "description": "Nettside for kompisgjengens årlige golfturnering.",
           "url": "https://malagainvitational.golf",
           "source": "https://github.com/maattss/malaga-invitational"
         }
