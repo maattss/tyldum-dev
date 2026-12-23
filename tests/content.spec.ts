@@ -98,7 +98,7 @@ for (const { locale, messages } of locales) {
     await expect(page).toHaveURL(new RegExp(`/${locale}/cv$`));
   });
 
-  test(`cv renders every experience and education entry (${locale})`, async ({
+  test(`cv renders every experience, education and course entry (${locale})`, async ({
     page,
   }) => {
     await page.goto(`/${locale}/cv`);
@@ -125,6 +125,10 @@ for (const { locale, messages } of locales) {
 
     for (const edu of messages.cv.education.items) {
       expectEntryContaining(entries, edu.degree, edu.school);
+    }
+
+    for (const course of messages.cv.courses.items) {
+      expectEntryContaining(entries, course.name, course.provider, course.period);
     }
 
     const skills = page.locator('section[aria-labelledby="cv-skills"]');
@@ -209,6 +213,9 @@ test("llms.txt is generated from the CV messages", async ({ request }) => {
   }
   for (const edu of enMessages.cv.education.items) {
     expect(body).toContain(`${edu.degree}, ${edu.school} (${edu.period})`);
+  }
+  for (const course of enMessages.cv.courses.items) {
+    expect(body).toContain(`${course.name}, ${course.provider} (${course.period})`);
   }
 });
 

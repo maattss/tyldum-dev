@@ -142,8 +142,7 @@
           "period": "2026–nå",
           "description": "Leder teknologistrategi, produktutvikling og teknisk gjennomføring på tvers av Outlet Group, med et team på 11.",
           "highlights": [
-            "Alle utviklere bruker Claude Code, og agenter lager PR-er for issues og sikkerhetsfikser.",
-            "Deltaker i Unge ledere, Agenda Vestlandets toårige lederprogram."
+            "Innførte AI-agenter i utviklingen, som har gitt en kraftig økning i antall leverte endringer."
           ]
         },
         {
@@ -206,6 +205,29 @@
           "school": "Universitetet i Stavanger",
           "period": "2014–2017",
           "description": "Spesialisering i reservoarteknologi. Utveksling ved University of Adelaide, høsten 2016."
+        }
+      ]
+    },
+    "courses": {
+      "title": "Kurs og sertifiseringer",
+      "items": [
+        {
+          "name": "Unge ledere",
+          "provider": "Agenda Vestlandet",
+          "period": "2026–2028",
+          "description": "Toårig lederprogram for 35 ledere i bergensområdet."
+        },
+        {
+          "name": "Foundation Training Program",
+          "provider": "Alcor Academy",
+          "period": "2022",
+          "description": "Alle tre modulene: testdrevet utvikling, refaktorering og arkitektur."
+        },
+        {
+          "name": "Azure Fundamentals (AZ-900)",
+          "provider": "Microsoft",
+          "period": "2022",
+          "description": ""
         }
       ]
     },
