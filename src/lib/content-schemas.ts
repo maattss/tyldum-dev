@@ -59,6 +59,13 @@ export interface CVEducationItem {
   description?: string;
 }
 
+export interface CVCourseItem {
+  name: string;
+  provider: string;
+  period: string;
+  description: string;
+}
+
 export interface CVSkillCategory {
   name: string;
   items: string[];
@@ -139,6 +146,24 @@ export function parseCvEducationItems(
         record.description,
         `cv.education.items[${index}].description (${locale})`,
       ),
+    };
+  });
+}
+
+export function parseCvCourseItems(raw: unknown, locale: string): CVCourseItem[] {
+  const entries = ensureArray(raw, `cv.courses.items (${locale})`);
+
+  return entries.map((entry, index) => {
+    const path = `cv.courses.items[${index}]`;
+    const record = ensureRecord(entry, `${path} (${locale})`);
+    const field = (name: string, allowEmpty: boolean) =>
+      ensureString(record[name], `${path}.${name} (${locale})`, { allowEmpty });
+
+    return {
+      name: field("name", false),
+      provider: field("provider", false),
+      period: field("period", false),
+      description: field("description", true),
     };
   });
 }

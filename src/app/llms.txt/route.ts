@@ -26,7 +26,7 @@ export function GET(): Response {
     "",
     "## CV",
     "",
-    `- [CV (English)](${absoluteUrl("/en/cv")}): Full CV with work experience, education, and skills`,
+    `- [CV (English)](${absoluteUrl("/en/cv")}): Full CV with work experience, education, courses, and skills`,
     `- [CV (Norwegian)](${absoluteUrl("/no/cv")}): Full CV in Norwegian`,
     "",
     "## Contact & Profiles",
@@ -44,6 +44,12 @@ export function GET(): Response {
     "",
     ...cv.education.items.map((edu) =>
       entry(`${edu.degree}, ${edu.school}`, edu.period, edu.description),
+    ),
+    "",
+    `## ${cv.courses.title}`,
+    "",
+    ...cv.courses.items.map((course) =>
+      entry(`${course.name}, ${course.provider}`, course.period, course.description),
     ),
     "",
     `## ${cv.skills.title}`,

@@ -37,7 +37,7 @@ export function CollapsibleExperience({
         }`}
       >
         <div className="overflow-hidden print:overflow-visible">
-          <div className="space-y-7 pb-7 print:space-y-2.5 print:pb-0">
+          <div className="space-y-7 pb-7 print:space-y-2 print:pb-0">
             {items.map((job) => (
               <ExperienceEntry key={`${job.company}-${job.period}`} job={job} />
             ))}

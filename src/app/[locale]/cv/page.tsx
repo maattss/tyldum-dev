@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CollapsibleExperience } from "@/components/collapsible-experience";
+import { EducationEntry } from "@/components/education-entry";
 import { ExperienceEntry } from "@/components/experience-entry";
 import { PrintButton } from "@/components/print-button";
 import { SectionHeading } from "@/components/section-heading";
@@ -18,6 +19,7 @@ import {
   absoluteUrl,
 } from "@/lib/site";
 import {
+  parseCvCourseItems,
   parseCvEducationItems,
   parseCvExperienceItems,
   parseCvSkillCategories,
@@ -80,6 +82,7 @@ export default async function CVPage({
   const recentJobs = allJobs.slice(0, 3);
   const earlierJobs = allJobs.slice(3);
   const education = parseCvEducationItems(t.raw("education.items"), locale);
+  const courses = parseCvCourseItems(t.raw("courses.items"), locale);
   const skillCategories = parseCvSkillCategories(
     t.raw("skills.categories"),
     locale,
@@ -88,7 +91,7 @@ export default async function CVPage({
   return (
     <div className={`${COLUMN} py-12 sm:py-16 print:max-w-none print:px-0 print:py-0`}>
       <CvProfileJsonLd locale={locale} />
-      <div className="space-y-12 print:space-y-5">
+      <div className="space-y-12 print:space-y-3.5">
         <header className="flex items-start justify-between gap-6 print:border-b print:border-border print:pb-4">
           <div className="min-w-0">
             <h1 className="text-[34px] leading-[1.1] font-semibold tracking-[-0.03em] sm:text-[40px] print:text-[26px]">
@@ -133,7 +136,7 @@ export default async function CVPage({
 
         <section aria-labelledby="cv-experience">
           <SectionHeading id="cv-experience">{t("experience.title")}</SectionHeading>
-          <div className="mt-5 space-y-7 print:mt-2.5 print:space-y-2.5">
+          <div className="mt-5 space-y-7 print:mt-2 print:space-y-2">
             {recentJobs.map((job) => (
               <ExperienceEntry key={`${job.company}-${job.period}`} job={job} />
             ))}
@@ -150,20 +153,30 @@ export default async function CVPage({
 
         <section aria-labelledby="cv-education" className="print:break-inside-avoid">
           <SectionHeading id="cv-education">{t("education.title")}</SectionHeading>
-          <div className="mt-5 space-y-6 print:mt-2.5 print:space-y-2.5">
+          <div className="mt-5 space-y-6 print:mt-2 print:space-y-2">
             {education.map((edu) => (
-              <article key={`${edu.school}-${edu.period}`} className="print:break-inside-avoid">
-                <div className="flex flex-col gap-0.5 print:text-[14px] sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                  <div>
-                    <h3 className="inline font-semibold">{edu.degree}</h3>
-                    <span>, {edu.school}</span>
-                  </div>
-                  <p className="shrink-0 font-mono text-[13px] text-muted-foreground print:text-[11px]">{edu.period}</p>
-                </div>
-                {edu.description && (
-                  <p className="mt-1 text-[15px] leading-relaxed text-muted-foreground print:mt-0 print:text-[12.5px] print:leading-snug">{edu.description}</p>
-                )}
-              </article>
+              <EducationEntry
+                key={`${edu.school}-${edu.period}`}
+                title={edu.degree}
+                place={edu.school}
+                period={edu.period}
+                description={edu.description}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="cv-courses" className="print:break-inside-avoid">
+          <SectionHeading id="cv-courses">{t("courses.title")}</SectionHeading>
+          <div className="mt-5 space-y-6 print:mt-2 print:space-y-2">
+            {courses.map((course) => (
+              <EducationEntry
+                key={course.name}
+                title={course.name}
+                place={course.provider}
+                period={course.period}
+                description={course.description}
+              />
             ))}
           </div>
         </section>
