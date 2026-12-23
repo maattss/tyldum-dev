@@ -82,25 +82,25 @@
       "items": [
         {
           "name": "tyldum.app",
-          "description": "My personal app for training, budget, and to-do lists. Used every day, with its own database, integrations, and an AI coach for the training.",
+          "description": "My personal app for training, budget, and to-do lists.",
           "url": "https://tyldum.app",
           "source": "https://github.com/maattss/tyldum-app"
         },
         {
           "name": "ferjetider.fyi",
-          "description": "An app for the ferries between Stavanger and Bergen. Shows the next departure with live data from Entur, and which ferry you'll make on the next crossing.",
+          "description": "The next ferry between Stavanger and Bergen, in real time.",
           "url": "https://ferjetider.fyi",
           "source": "https://github.com/maattss/ferjetider"
         },
         {
           "name": "spionspill.lol",
-          "description": "A small game where you pass one phone around, and one of you is the spy.",
+          "description": "A small game where one of you is the spy.",
           "url": "https://spionspill.lol",
           "source": "https://github.com/maattss/spy-game"
         },
         {
           "name": "malagainvitational.golf",
-          "description": "A simple page for our annual golf tournament.",
+          "description": "The page for our annual golf tournament.",
           "url": "https://malagainvitational.golf",
           "source": "https://github.com/maattss/malaga-invitational"
         }
