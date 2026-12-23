@@ -50,7 +50,8 @@ for (const { locale, messages } of locales) {
       "https://github.com/maattss",
     );
 
-    const notes = messages.home.notes.items;
+    // The page shows the five newest notes.
+    const notes = messages.home.notes.items.slice(0, 5);
     const noteList = page.locator('section[aria-labelledby="home-notes"]');
     await expect(noteList.locator("article")).toHaveCount(notes.length);
     for (const note of notes) {
@@ -84,7 +85,7 @@ for (const { locale, messages } of locales) {
     const sections = await page
       .locator("main section[aria-labelledby]")
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-labelledby")));
-    expect(sections).toEqual(["home-notes", "home-experience", "home-projects"]);
+    expect(sections).toEqual(["home-experience", "home-notes", "home-projects"]);
 
     // The overview mirrors the four most recent CV roles and links to the CV.
     const roles = page.locator("#home-experience + ul > li");
@@ -123,7 +124,7 @@ for (const { locale, messages } of locales) {
       expectEntryContaining(entries, job.role, job.company, ...job.highlights);
     }
 
-    await expect(page.getByRole("link", { name: "insidenext.no" })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "Inside NEXT" })).toHaveAttribute(
       "href",
       "https://insidenext.no",
     );

@@ -14,12 +14,15 @@ interface Note {
   links: TextLink[];
 }
 
-/** Notes, a short look at the CV (drawn from the same messages as the CV page
- *  so the two never drift), then projects. */
+/** The newest notes only, so the page does not grow with every note. */
+const MAX_NOTES = 5;
+
+/** A short look at the CV (drawn from the same messages as the CV page so the
+ *  two never drift), then notes and projects. */
 export async function HomeOverview({ locale }: { locale: string }) {
   const t = await getTranslations("home");
   const cv = await getTranslations("cv");
-  const notes = t.raw("notes.items") as Note[];
+  const notes = (t.raw("notes.items") as Note[]).slice(0, MAX_NOTES);
   const projects = t.raw("projects.items") as {
     name: string;
     description: string;
@@ -30,27 +33,6 @@ export async function HomeOverview({ locale }: { locale: string }) {
 
   return (
     <>
-      <section aria-labelledby="home-notes" className="pb-12">
-        <SectionHeading id="home-notes">{t("notes.title")}</SectionHeading>
-        <div className="mt-4 space-y-7">
-          {notes.map((note) => (
-            <article key={note.slug} id={note.slug}>
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-semibold">{note.title}</h3>
-                <time dateTime={note.date} className="shrink-0 font-mono text-[13px] text-muted-foreground">
-                  {note.date}
-                </time>
-              </div>
-              <div className="mt-1 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
-                {note.body.map((paragraph, index) => (
-                  <p key={index}><LinkedText text={paragraph} links={note.links} /></p>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <section aria-labelledby="home-experience" className="pb-12">
         <SectionHeading id="home-experience">{cv("experience.title")}</SectionHeading>
         <ul className="mt-4 space-y-3.5">
@@ -73,6 +55,27 @@ export async function HomeOverview({ locale }: { locale: string }) {
             {t("fullCv")}
           </Link>
         </p>
+      </section>
+
+      <section aria-labelledby="home-notes" className="pb-12">
+        <SectionHeading id="home-notes">{t("notes.title")}</SectionHeading>
+        <div className="mt-4 space-y-7">
+          {notes.map((note) => (
+            <article key={note.slug} id={note.slug}>
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="font-semibold">{note.title}</h3>
+                <time dateTime={note.date} className="shrink-0 font-mono text-[13px] text-muted-foreground">
+                  {note.date}
+                </time>
+              </div>
+              <div className="mt-1 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+                {note.body.map((paragraph, index) => (
+                  <p key={index}><LinkedText text={paragraph} links={note.links} /></p>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section aria-labelledby="home-projects" className="pb-24">
