@@ -1,3 +1,4 @@
+import { LinkedText } from "@/components/linked-text";
 import type { CVExperienceItem } from "@/lib/content-schemas";
 
 export function ExperienceEntry({ job }: { job: CVExperienceItem }) {
@@ -22,7 +23,9 @@ export function ExperienceEntry({ job }: { job: CVExperienceItem }) {
               <span className="font-mono" aria-hidden="true">
                 -
               </span>
-              {highlight}
+              <span>
+                <LinkedText text={highlight} links={job.links} />
+              </span>
             </li>
           ))}
         </ul>

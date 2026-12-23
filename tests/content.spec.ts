@@ -120,8 +120,13 @@ for (const { locale, messages } of locales) {
     const entries = await entryTexts(page);
 
     for (const job of messages.cv.experience.items) {
-      expectEntryContaining(entries, job.role, job.company);
+      expectEntryContaining(entries, job.role, job.company, ...job.highlights);
     }
+
+    await expect(page.getByRole("link", { name: "insidenext.no" })).toHaveAttribute(
+      "href",
+      "https://insidenext.no",
+    );
 
     for (const edu of messages.cv.education.items) {
       expectEntryContaining(entries, edu.degree, edu.school);

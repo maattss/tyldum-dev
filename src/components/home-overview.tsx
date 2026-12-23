@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { parseCvExperienceItems } from "@/lib/content-schemas";
+import { LinkedText, linkClass as link, type TextLink } from "./linked-text";
 import { SectionHeading } from "./section-heading";
 
 interface Note {
@@ -11,26 +11,7 @@ interface Note {
   date: string;
   body: string[];
   /** Turns the first occurrence of each `text` in a paragraph into a link. */
-  links: { text: string; href: string }[];
-}
-
-const link = "text-primary underline decoration-1 underline-offset-4 hover:decoration-2";
-
-/** Renders `text` with the first occurrence of each target's text as a link. */
-function withLinks(text: string, targets: Note["links"]): ReactNode {
-  const [target, ...rest] = targets;
-  if (!target) return text;
-  const at = text.indexOf(target.text);
-  if (at < 0) return withLinks(text, rest);
-  return (
-    <>
-      {withLinks(text.slice(0, at), rest)}
-      <a href={target.href} className={link}>
-        {target.text}
-      </a>
-      {withLinks(text.slice(at + target.text.length), rest)}
-    </>
-  );
+  links: TextLink[];
 }
 
 /** Notes, a short look at the CV (drawn from the same messages as the CV page
@@ -62,7 +43,7 @@ export async function HomeOverview({ locale }: { locale: string }) {
               </div>
               <div className="mt-1 space-y-3 text-[15px] leading-relaxed text-muted-foreground">
                 {note.body.map((paragraph, index) => (
-                  <p key={index}>{withLinks(paragraph, note.links)}</p>
+                  <p key={index}><LinkedText text={paragraph} links={note.links} /></p>
                 ))}
               </div>
             </article>
