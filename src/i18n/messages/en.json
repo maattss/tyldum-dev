@@ -35,11 +35,15 @@
           "title": "How we use AI agents",
           "date": "2026-11",
           "body": [
-            "Every developer at Outlet Group uses Claude Code. Simple issues go straight to an agent, which opens a PR. The agents also update dependencies and make security fixes.",
+            "The team builds Inside NEXT, the platform that runs Sport Outlet and Kids Outlet. Every developer uses Claude Code. Simple issues go straight to an agent, which opens a PR. The agents also update dependencies and make security fixes.",
             "Since we started doing this, we've seen a massive increase in the number of changes and PRs. Things we used to put off now get done right away.",
             "Vercel and Shopify are seeing similar growth in PRs. For them, the number of serious incidents per PR has also dropped sharply. The future is exciting."
           ],
           "links": [
+            {
+              "text": "Inside NEXT",
+              "href": "https://insidenext.no"
+            },
             {
               "text": "Vercel",
               "href": "https://x.com/rauchg/status/2133635805621129381"
@@ -142,7 +146,14 @@
           "period": "2026–present",
           "description": "Leading technology strategy, product development, and technical execution across Outlet Group, with a team of 11.",
           "highlights": [
+            "The team builds Inside NEXT (insidenext.no), Outlet Group's platform for POS, warehouse, and product data.",
             "Introduced AI agents in development, which has sharply increased the number of changes delivered."
+          ],
+          "links": [
+            {
+              "text": "insidenext.no",
+              "href": "https://insidenext.no"
+            }
           ]
         },
         {

@@ -50,6 +50,8 @@ export interface CVExperienceItem {
   period: string;
   description: string;
   highlights: string[];
+  /** Turns the first occurrence of each `text` in a highlight into a link. */
+  links: { text: string; href: string }[];
 }
 
 export interface CVEducationItem {
@@ -113,6 +115,17 @@ export function parseCvExperienceItems(
         record.highlights,
         `cv.experience.items[${index}].highlights (${locale})`,
       ),
+      links: ensureArray(
+        record.links ?? [],
+        `cv.experience.items[${index}].links (${locale})`,
+      ).map((value, linkIndex) => {
+        const path = `cv.experience.items[${index}].links[${linkIndex}]`;
+        const link = ensureRecord(value, `${path} (${locale})`);
+        return {
+          text: ensureString(link.text, `${path}.text (${locale})`, { allowEmpty: false }),
+          href: ensureString(link.href, `${path}.href (${locale})`, { allowEmpty: false }),
+        };
+      }),
     };
   });
 }
