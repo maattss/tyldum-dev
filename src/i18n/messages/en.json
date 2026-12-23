@@ -94,7 +94,7 @@
         {
           "name": "tyldum.app",
           "description": "My personal app, built for one user. It keeps track of training, budget, to-do lists and anything else I need.",
-          "url": "",
+          "url": "https://tyldum.app",
           "source": "https://github.com/maattss/tyldum-app"
         }
       ]
