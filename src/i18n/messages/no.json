@@ -65,13 +65,13 @@
         },
         {
           "name": "spionspill.lol",
-          "description": "Et selskapsspill der telefonen sendes rundt. Alle får vite hvor dere er, bortsett fra spionen. Så gjelder det å avsløre hvem det er.",
+          "description": "Et spill der telefonen sendes rundt. Alle får vite hvor dere er, bortsett fra spionen. Så gjelder det å avsløre hvem det er.",
           "url": "https://spionspill.lol",
           "source": "https://github.com/maattss/spy-game"
         },
         {
           "name": "tyldum.app",
-          "description": "Min egen hverdagsapp, laget for én bruker. Holder styr på budsjett og huskelister, og har en AI-trener for styrkeøktene og golfsvingen.",
+          "description": "Min personlige app, laget for én bruker. Holder styr på trening, budsjett, huskelister og alt annet jeg har bruk for.",
           "url": "",
           "source": "https://github.com/maattss/tyldum-app"
         }
