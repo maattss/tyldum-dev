@@ -35,11 +35,16 @@ for (const { locale, messages } of locales) {
     await expect(
       page.getByRole("heading", { level: 1, name: messages.hero.name }),
     ).toBeVisible();
-    // Exact: the same words also open the first experience line.
     await expect(page.getByText(messages.hero.tagline, { exact: true })).toBeVisible();
-    // The intro is rich text; its links are checked separately below.
-    const intro = messages.hero.description.replace(/<\/?\w+>/g, "");
-    await expect(page.getByText(intro)).toBeVisible();
+    // Rich text; the links are checked separately below.
+    for (const text of [messages.hero.intro, messages.hero.description]) {
+      await expect(page.getByText(text.replace(/<\/?\w+>/g, ""))).toBeVisible();
+    }
+
+    await expect(page.getByRole("link", { name: "Inside NEXT" })).toHaveAttribute(
+      "href",
+      "https://insidenext.no",
+    );
 
     await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute(
       "href",
@@ -85,17 +90,10 @@ for (const { locale, messages } of locales) {
     const sections = await page
       .locator("main section[aria-labelledby]")
       .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-labelledby")));
-    expect(sections).toEqual(["home-experience", "home-notes", "home-projects"]);
+    expect(sections).toEqual(["home-notes", "home-projects"]);
 
-    // The overview mirrors the four most recent CV roles and links to the CV.
-    const roles = page.locator("#home-experience + ul > li");
-    const items = messages.cv.experience.items.slice(0, 4);
-    await expect(roles).toHaveCount(items.length);
-    for (const [index, job] of items.entries()) {
-      await expect(roles.nth(index)).toContainText(job.role);
-      await expect(roles.nth(index)).toContainText(job.company);
-    }
-    await page.getByRole("link", { name: messages.home.fullCv }).click();
+    const cvLink = messages.hero.intro.match(/<cv>(.+)<\/cv>/)![1];
+    await page.getByRole("link", { name: cvLink }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/cv$`));
   });
 

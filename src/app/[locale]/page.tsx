@@ -34,7 +34,7 @@ export default async function Home({
   return (
     <div className={COLUMN}>
       <Hero />
-      <HomeOverview locale={locale} />
+      <HomeOverview />
     </div>
   );
 }

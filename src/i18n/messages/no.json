@@ -7,10 +7,10 @@
   "hero": {
     "name": "Mats Tyldum",
     "tagline": "CTO, Outlet Group",
+    "intro": "Jeg leder teknologi og produktutvikling i Outlet Group, der teamet bygger <insidenext>Inside NEXT</insidenext>. Før det ledet jeg team i Sparebanken Norge, og jeg har bakgrunn som utvikler. <cv>Les hele CV-en</cv>",
     "description": "<github>GitHub</github> · <linkedin>LinkedIn</linkedin>"
   },
   "home": {
-    "fullCv": "Les hele CV-en",
     "notes": {
       "title": "Notater",
       "items": [
@@ -35,15 +35,11 @@
           "title": "Slik bruker vi AI-agenter",
           "date": "2026-11",
           "body": [
-            "Teamet bygger Inside NEXT, plattformen Sport Outlet og Kids Outlet drives på. Alle utviklerne bruker Claude Code. Enkle issues går rett til en agent, som lager en PR. Agentene oppdaterer også avhengigheter og lager sikkerhetsfikser.",
+            "Alle utviklerne i Outlet Group bruker Claude Code. Enkle issues går rett til en agent, som lager en PR. Agentene oppdaterer også avhengigheter og lager sikkerhetsfikser.",
             "I høst har vi sett en tydelig økning i antall endringer og PR-er. Ting vi før utsatte, blir nå gjort med en gang.",
             "Vercel og Shopify ser en lignende vekst i antall PR-er. Hos dem har også antall alvorlige hendelser per PR falt kraftig. Fremtiden er spennende."
           ],
           "links": [
-            {
-              "text": "Inside NEXT",
-              "href": "https://insidenext.no"
-            },
             {
               "text": "Vercel",
               "href": "https://x.com/rauchg/status/2133635805621129381"

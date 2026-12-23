@@ -3,6 +3,7 @@ export const SITE_NAME = "tyldum.dev";
 export const PERSON_NAME = "Mats Tyldum";
 
 export const LINKEDIN_URL = "https://www.linkedin.com/in/mtyldum/";
+export const INSIDE_NEXT_URL = "https://insidenext.no";
 export const GITHUB_URL = "https://github.com/maattss";
 
 /** Display form used where the bare handle reads better than the full URL. */
