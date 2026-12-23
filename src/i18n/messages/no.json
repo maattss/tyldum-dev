@@ -98,12 +98,6 @@
           "source": "https://github.com/maattss/spy-game"
         },
         {
-          "name": "tv.tyldum.app",
-          "description": "En TV-guide uten reklame. Viser de store sendingene den neste uka, mest sport, og hva som går på TV nå.",
-          "url": "https://tv.tyldum.app",
-          "source": "https://github.com/maattss/tv-guide"
-        },
-        {
           "name": "malagainvitational.golf",
           "description": "Nettsiden til vår årlige golfturnering, Málaga Invitational. Samler program, tee-tider og regler på ett sted.",
           "url": "https://malagainvitational.golf",
