@@ -56,10 +56,10 @@ for (const { locale, messages } of locales) {
     for (const note of notes) {
       await expect(noteList).toContainText(note.title);
       for (const paragraph of note.body) await expect(noteList).toContainText(paragraph);
-      if (note.link.text) {
-        await expect(noteList.getByRole("link", { name: note.link.text })).toHaveAttribute(
+      for (const link of note.links) {
+        await expect(noteList.getByRole("link", { name: link.text })).toHaveAttribute(
           "href",
-          note.link.href,
+          link.href,
         );
       }
     }

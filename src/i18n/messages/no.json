@@ -15,17 +15,40 @@
       "title": "Notater",
       "items": [
         {
+          "slug": "fremtiden-for-programvareutvikling",
+          "title": "Fremtiden for programvareutvikling",
+          "date": "2026-12",
+          "body": [
+            "Agenter kommer til å skrive nesten all koden. Da blir det raskere å bygge noe og prøve det enn å planlegge det, og små team kan ta ansvar for det som før krevde mange flere.",
+            "Utviklerne blir like viktige, men rollen blir en annen. Det viktigste blir å forstå problemet, holde arkitekturen samlet og stå for kvaliteten på det som bygges.",
+            "Veldig enig i mye av det Boris Cherny skriver i We are entering the software singularity."
+          ],
+          "links": [
+            {
+              "text": "We are entering the software singularity",
+              "href": "https://borischerny.com/ai/2026/12/21/software-singularity.html"
+            }
+          ]
+        },
+        {
           "slug": "ai-agenter",
           "title": "Slik bruker vi AI-agenter",
           "date": "2026-11",
           "body": [
             "Alle utviklerne i Outlet Group bruker Claude Code. Enkle issues går rett til en agent, som lager en PR. Agentene oppdaterer også avhengigheter og lager sikkerhetsfikser.",
-            "Etter at vi begynte med dette, har vi sett en massiv økning i antall endringer og PR-er. Ting vi før utsatte, blir nå gjort med en gang."
+            "Etter at vi begynte med dette, har vi sett en massiv økning i antall endringer og PR-er. Ting vi før utsatte, blir nå gjort med en gang.",
+            "Vercel og Shopify ser en lignende vekst i antall PR-er. Hos dem har også antall alvorlige hendelser per PR falt kraftig. Fremtiden er spennende."
           ],
-          "link": {
-            "text": "",
-            "href": ""
-          }
+          "links": [
+            {
+              "text": "Vercel",
+              "href": "https://x.com/rauchg/status/2133635805621129381"
+            },
+            {
+              "text": "Shopify",
+              "href": "https://x.com/jmwind/status/2133007274528379291"
+            }
+          ]
         },
         {
           "slug": "unge-ledere",
@@ -34,10 +57,12 @@
           "body": [
             "I september startet jeg i Unge ledere, Agenda Vestlandets toårige program for 35 ledere i bergensområdet. Ledelse er lett å nedprioritere når hverdagen er full. Programmet gir meg faste stopp for å tenke over hvordan jeg leder, og et nettverk å lære av."
           ],
-          "link": {
-            "text": "Unge ledere",
-            "href": "https://www.sparebankennorge.no/agendavestlandet/unge-ledere"
-          }
+          "links": [
+            {
+              "text": "Unge ledere",
+              "href": "https://www.sparebankennorge.no/agendavestlandet/unge-ledere"
+            }
+          ]
         },
         {
           "slug": "hvorfor-jeg-fortsatt-koder",
@@ -46,10 +71,7 @@
           "body": [
             "Det er vanskelig å vurdere et arkitekturvalg eller et AI-verktøy man aldri har brukt selv. Derfor bygger jeg jevnlig noe på egen hånd, som prosjektene under. Det gjør meg også til en bedre sparringspartner for utviklerne."
           ],
-          "link": {
-            "text": "",
-            "href": ""
-          }
+          "links": []
         }
       ]
     },
