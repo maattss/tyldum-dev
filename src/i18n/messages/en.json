@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Mats Tyldum – CTO at Outlet Group",
-    "description": "Mats Tyldum is CTO at Outlet Group in Bergen, Norway. Technology leader with a developer background. Notes on leadership and AI, experience, projects and CV.",
+    "description": "Mats Tyldum is CTO at Outlet Group in Bergen, Norway. Technology leader with a developer background. Notes on leadership and AI, projects, and CV.",
     "keywords": "Mats Tyldum, CTO, technology leader, developer, Bergen, Outlet Group"
   },
   "hero": {
@@ -20,7 +20,7 @@
           "date": "2026-12",
           "body": [
             "Agents will write almost all of the code. It will then be faster to build something and try it than to plan it, and small teams can take responsibility for what used to need many more people.",
-            "Developers will be just as important, but the role will be a different one. What matters most will be understanding the problem, keeping the architecture coherent and owning the quality of what gets built.",
+            "Developers will be just as important, but the role will be a different one. What matters most will be understanding the problem, keeping the architecture coherent, and owning the quality of what gets built.",
             "I very much agree with a lot of what Boris Cherny writes in We are entering the software singularity."
           ],
           "links": [
@@ -36,7 +36,7 @@
           "date": "2026-11",
           "body": [
             "Every developer at Outlet Group uses Claude Code. Simple issues go straight to an agent, which opens a PR. The agents also update dependencies and make security fixes.",
-            "This autumn, we've seen a clear increase in the number of changes and PRs. Things we used to put off now get done right away.",
+            "This fall, we've seen a clear increase in the number of changes and PRs. Things we used to put off now get done right away.",
             "Vercel and Shopify are seeing similar growth in PRs. For them, the number of serious incidents per PR has also dropped sharply. The future is exciting."
           ],
           "links": [
@@ -55,7 +55,7 @@
           "title": "Unge ledere Bergen (Young Leaders)",
           "date": "2026-09",
           "body": [
-            "In September I joined Unge ledere, Agenda Vestlandet's two-year programme for 35 leaders in the Bergen area. Leadership is easy to put off when the days are full. The programme gives me regular stops to think about how I lead, and a network to learn from."
+            "In September I joined Unge ledere, Agenda Vestlandet's two-year program for 35 leaders in the Bergen area. Leadership is easy to put off when the days are full. The program gives me regular stops to think about how I lead, and a network to learn from."
           ],
           "links": [
             {
@@ -93,7 +93,7 @@
         },
         {
           "name": "tyldum.app",
-          "description": "My personal app, built for one user. It keeps track of training, budget, to-do lists and anything else I need.",
+          "description": "My personal app, built for one user. It keeps track of training, budget, to-do lists, and anything else I need.",
           "url": "https://tyldum.app",
           "source": "https://github.com/maattss/tyldum-app"
         }
@@ -127,7 +127,7 @@
     "subtitle": "CTO, Outlet Group",
     "downloadCV": "Download PDF",
     "onlineVersion": "Latest version: {url}",
-    "summary": "Technology leader with a developer background. Enjoy combining strategy, leadership, and technical work.",
+    "summary": "Technology leader with a developer background. Enjoys combining strategy, leadership, and technical work.",
     "contact": {
       "location": "Bergen, Norway"
     },
@@ -143,7 +143,7 @@
           "description": "Leading technology and product development, with a team of 11.",
           "highlights": [
             "The team builds Inside NEXT, Outlet Group's platform for POS, warehouse, and product data.",
-            "Continuing the focus on AI agents in development, and since autumn 2026 we ship more changes."
+            "Continuing the focus on AI agents in development, and since fall 2026 we ship more changes."
           ],
           "links": [
             {
@@ -166,7 +166,7 @@
           "role": "Team Lead & Developer",
           "company": "Sparebanken Vest",
           "period": "2022–2024",
-          "description": "Team lead and developer on a team responsible for the bank's payment services.",
+          "description": "Part of a team responsible for the bank's payment services.",
           "highlights": []
         },
         {
@@ -219,10 +219,10 @@
       "title": "Courses",
       "items": [
         {
-          "name": "Unge ledere (Young Leaders)",
+          "name": "Unge ledere Bergen (Young Leaders)",
           "provider": "Agenda Vestlandet",
           "period": "2026–2028",
-          "description": "Two-year leadership programme for 35 leaders in the Bergen area."
+          "description": "Two-year leadership program for 35 leaders in the Bergen area."
         },
         {
           "name": "Test-Driven Development",

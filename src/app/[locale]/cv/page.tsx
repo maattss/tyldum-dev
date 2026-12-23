@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CollapsibleExperience } from "@/components/collapsible-experience";
 import { EducationEntry } from "@/components/education-entry";
+import { profileLinkClass } from "@/components/linked-text";
 import { ExperienceEntry } from "@/components/experience-entry";
 import { PrintButton } from "@/components/print-button";
 import { SectionHeading } from "@/components/section-heading";
@@ -104,14 +105,14 @@ export default async function CVPage({
             <p className="mt-3 flex flex-wrap items-center gap-x-2 font-mono text-[13px] text-muted-foreground print:mt-1.5 print:text-[11px]">
               <span>{t("contact.location")}</span>
               <span aria-hidden="true">·</span>
-              <a href={LINKEDIN_URL} className="hover:text-foreground" target="_blank" rel="noopener noreferrer">
+              <a href={LINKEDIN_URL} className={`${profileLinkClass} print:text-inherit print:no-underline`}>
                 {/* A printed CV cannot be clicked, so spell the URL out on paper. */}
-                <span className="print:hidden">linkedin</span>
+                <span className="print:hidden">LinkedIn</span>
                 <span className="hidden print:inline">{LINKEDIN_HANDLE}</span>
               </a>
               <span aria-hidden="true">·</span>
-              <a href={GITHUB_URL} className="hover:text-foreground" target="_blank" rel="noopener noreferrer">
-                <span className="print:hidden">github</span>
+              <a href={GITHUB_URL} className={`${profileLinkClass} print:text-inherit print:no-underline`}>
+                <span className="print:hidden">GitHub</span>
                 <span className="hidden print:inline">{GITHUB_HANDLE}</span>
               </a>
             </p>

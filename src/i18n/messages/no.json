@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Mats Tyldum – CTO i Outlet Group",
-    "description": "Mats Tyldum er CTO i Outlet Group i Bergen. Teknologileder med utviklerbakgrunn. Her finner du notater om ledelse og AI, erfaring, prosjekter og CV.",
+    "description": "Mats Tyldum er CTO i Outlet Group i Bergen. Teknologileder med utviklerbakgrunn. Her finner du notater om ledelse og AI, prosjekter og CV.",
     "keywords": "Mats Tyldum, CTO, teknologileder, utvikler, Bergen, Outlet Group"
   },
   "hero": {
@@ -163,10 +163,10 @@
           ]
         },
         {
-          "role": "Team Lead og Utvikler",
+          "role": "Teamleder og utvikler",
           "company": "Sparebanken Vest",
           "period": "2022–2024",
-          "description": "Teamleder og utvikler i et team med ansvar for bankens betalingstjenester.",
+          "description": "Del av et team med ansvar for bankens betalingstjenester.",
           "highlights": []
         },
         {
@@ -219,7 +219,7 @@
       "title": "Kurs",
       "items": [
         {
-          "name": "Unge ledere",
+          "name": "Unge ledere Bergen",
           "provider": "Agenda Vestlandet",
           "period": "2026–2028",
           "description": "Toårig lederprogram for 35 ledere i bergensområdet."

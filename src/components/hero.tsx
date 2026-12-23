@@ -2,10 +2,7 @@ import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { GITHUB_URL, INSIDE_NEXT_URL, LINKEDIN_URL } from "@/lib/site";
-import { linkClass } from "./linked-text";
-
-const inlineLink =
-  "text-foreground underline decoration-1 underline-offset-4 hover:decoration-2";
+import { linkClass, profileLinkClass } from "./linked-text";
 
 export async function Hero() {
   const t = await getTranslations("hero");
@@ -46,12 +43,12 @@ export async function Hero() {
       <p className="mt-4 font-mono text-[14px] text-muted-foreground">
         {t.rich("description", {
           github: (chunks) => (
-            <a href={GITHUB_URL} className={inlineLink}>
+            <a href={GITHUB_URL} className={profileLinkClass}>
               {chunks}
             </a>
           ),
           linkedin: (chunks) => (
-            <a href={LINKEDIN_URL} className={inlineLink}>
+            <a href={LINKEDIN_URL} className={profileLinkClass}>
               {chunks}
             </a>
           ),
