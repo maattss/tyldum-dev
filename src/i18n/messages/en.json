@@ -76,31 +76,31 @@
       ]
     },
     "projects": {
-      "title": "Projects",
-      "intro": "Built in my spare time to learn what the AI tools can do. With the first models I had to fix a lot of the code. Now I no longer look at it.",
+      "title": "Side projects",
+      "intro": "Built in my spare time to learn what the AI tools can do.",
       "source": "source",
       "items": [
         {
           "name": "tyldum.app",
-          "description": "My personal app for training, budget, and to-do lists. The most complete of the projects, with a database and integrations.",
+          "description": "My personal app for training, budget, and to-do lists. Used every day, with its own database, integrations, and an AI coach for the training.",
           "url": "https://tyldum.app",
           "source": "https://github.com/maattss/tyldum-app"
         },
         {
           "name": "ferjetider.fyi",
-          "description": "Shows the next ferry between Stavanger and Bergen, with live data from Entur.",
+          "description": "An app for the ferries between Stavanger and Bergen. Shows the next departure with live data from Entur, and which ferry you'll make on the next crossing.",
           "url": "https://ferjetider.fyi",
           "source": "https://github.com/maattss/ferjetider"
         },
         {
           "name": "spionspill.lol",
-          "description": "A game where you pass one phone around. Everyone is told where you are, except the spy.",
+          "description": "A small game where you pass one phone around, and one of you is the spy.",
           "url": "https://spionspill.lol",
           "source": "https://github.com/maattss/spy-game"
         },
         {
           "name": "malagainvitational.golf",
-          "description": "Schedule, tee times, and rules for our annual golf tournament.",
+          "description": "A simple page for our annual golf tournament.",
           "url": "https://malagainvitational.golf",
           "source": "https://github.com/maattss/malaga-invitational"
         }
