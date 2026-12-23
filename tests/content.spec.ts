@@ -74,6 +74,7 @@ for (const { locale, messages } of locales) {
     await expect(projects).toHaveCount(projectItems.length);
     for (const [index, project] of projectItems.entries()) {
       await expect(projects.nth(index)).toContainText(project.description);
+      await expect(projects.nth(index)).toContainText(project.stack);
       if (project.url) {
         await expect(
           projects.nth(index).getByRole("link", { name: project.name, exact: true }),

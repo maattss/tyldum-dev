@@ -82,24 +82,28 @@
         {
           "name": "tyldum.app",
           "description": "Min personlige app, laget for én bruker. Holder styr på trening, budsjett, huskelister og alt annet jeg har bruk for.",
+          "stack": "React, TypeScript, Hono, Postgres",
           "url": "https://tyldum.app",
           "source": "https://github.com/maattss/tyldum-app"
         },
         {
           "name": "ferjetider.fyi",
           "description": "En app for ferjene mellom Stavanger og Bergen. Viser neste avgang med sanntid fra Entur, og hvilken ferje du rekker på neste samband.",
+          "stack": "React, TypeScript, Tailwind",
           "url": "https://ferjetider.fyi",
           "source": "https://github.com/maattss/ferjetider"
         },
         {
           "name": "spionspill.lol",
           "description": "Et spill der telefonen sendes rundt. Alle får vite hvor dere er, bortsett fra spionen. Så gjelder det å avsløre hvem det er.",
+          "stack": "React, TypeScript, Vite",
           "url": "https://spionspill.lol",
           "source": "https://github.com/maattss/spy-game"
         },
         {
           "name": "malagainvitational.golf",
           "description": "Nettsiden til vår årlige golfturnering, Málaga Invitational. Samler program, tee-tider og regler på ett sted.",
+          "stack": "Vue, TypeScript, Tailwind",
           "url": "https://malagainvitational.golf",
           "source": "https://github.com/maattss/malaga-invitational"
         }
